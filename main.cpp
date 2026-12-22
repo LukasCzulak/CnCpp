@@ -22,7 +22,7 @@ int main()
     sim.add_body(Body("comet", 6.000e10, 3.14, 60366.0, 2.200e14, 4.0, 5));
 
     // 3600.0 = 1 hour per frame
-    double dt = 3600.0 * 3.0;
+    double dt = 3600.0;
 
     while (!gui_should_close())
     {

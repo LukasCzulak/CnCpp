@@ -51,6 +51,8 @@ void SolarSystem::step_physics(double dt, int substeps)
 
                 Vec2 diff = bodies[j].pos - bodies[i].pos;
                 double dist = diff.length();
+                if (dist < 1e4) // Prevent div by zero
+                    continue;
 
                 double acceleration = (G * bodies[j].mass) / (dist * dist * dist);
                 acc[i] += diff * acceleration;
